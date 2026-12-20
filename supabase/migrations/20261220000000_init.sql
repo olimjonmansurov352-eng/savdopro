@@ -653,3 +653,12 @@ grant execute on function public.complete_sale(uuid, uuid, jsonb, text, numeric,
 grant execute on function public.cancel_sale(uuid) to authenticated;
 grant execute on function public.adjust_stock(uuid, text, numeric, numeric, text) to authenticated;
 grant execute on function public.record_debt_payment(uuid, uuid, numeric, text, text) to authenticated;
+
+-- ---------------------------------------------------------------------
+-- Table grants for the API roles. Newer Supabase projects may not grant
+-- these automatically; RLS policies above still decide which rows are visible.
+-- ---------------------------------------------------------------------
+grant usage on schema public to anon, authenticated;
+grant select, insert, update, delete on all tables in schema public to authenticated;
+grant select on public.customer_balances to authenticated;
+revoke all on all tables in schema public from anon;
