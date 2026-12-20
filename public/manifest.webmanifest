@@ -1,0 +1,25 @@
+{
+  "id": "/",
+  "name": "SavdoPro — do'kon boshqaruvi",
+  "short_name": "SavdoPro",
+  "description": "Kichik do'konlar uchun savdo, ombor, xarajat va nasiyalarni boshqarish tizimi.",
+  "lang": "uz",
+  "dir": "ltr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0b1730",
+  "theme_color": "#0b1730",
+  "categories": ["business", "finance", "productivity"],
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Kassa", "short_name": "Kassa", "url": "/pos", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Mahsulotlar", "short_name": "Mahsulotlar", "url": "/products", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Mijozlar va nasiya", "short_name": "Nasiya", "url": "/customers", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}

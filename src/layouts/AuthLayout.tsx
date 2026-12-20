@@ -1,6 +1,7 @@
 import { BarChart3, Boxes, HandCoins, ShoppingCart } from 'lucide-react'
 import { Outlet } from 'react-router-dom'
 import { DemoBanner } from '../components/DemoBanner'
+import { InstallAppButton } from '../components/InstallApp'
 import { Logo } from '../components/Logo'
 
 const FEATURES = [
@@ -38,6 +39,7 @@ export function AuthLayout() {
           <div className="w-full max-w-sm">
             <Logo dark className="mb-10 lg:hidden" />
             <Outlet />
+            <InstallAppButton variant="light" className="mt-8" />
           </div>
         </main>
       </div>

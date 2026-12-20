@@ -4,6 +4,7 @@ import {
 import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { DemoBanner } from '../components/DemoBanner'
+import { InstallAppButton } from '../components/InstallApp'
 import { Logo } from '../components/Logo'
 import { useAuth, useStore } from '../hooks/useAuth'
 import { api } from '../services'
@@ -53,6 +54,7 @@ function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
           </NavLink>
         ))}
       </nav>
+      <InstallAppButton className="mx-4 mt-4" />
       <div className="m-4 rounded-xl bg-gradient-to-br from-brand-500/20 to-brand-500/5 p-4 ring-1 ring-brand-400/20">
         <p className="text-sm font-semibold text-white">Tezkor savdo</p>
         <p className="mt-1 text-xs text-navy-200">Kassada shtrix-kodni skanerlang — tovar avtomatik qo'shiladi.</p>

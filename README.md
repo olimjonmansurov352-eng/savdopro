@@ -61,6 +61,17 @@ Open http://localhost:5173 and log in with any email and a password of 6+ charac
 5. `npm run dev`, then register. The trigger creates your store automatically.
 6. *(Optional demo data)* After registering, run `supabase/seed.sql` in the SQL editor. It fills the most recently created store with products, customers, two weeks of sales and expenses.
 
+## Install as an app (PWA) and deploy to Vercel
+
+SavdoPro is an installable Progressive Web App: `public/manifest.webmanifest`, app icons in `public/icons/`, and a service worker `public/sw.js` (registered in production builds only).
+
+- **Android / Chrome / Edge (Windows, macOS):** open the site and use the **"Ilovani o'rnatish"** button in the sidebar or on the login page, or the install icon in the address bar.
+- **iPhone / iPad:** Safari → Share → *Add to Home Screen* (the button shows these steps).
+- The service worker caches only static files. Supabase requests are cross-origin and always go to the network, so business data is never cached and the app needs internet. Without a connection, pages show `offline.html`.
+- Installing requires HTTPS (or `localhost`).
+
+**Deploy to Vercel:** import the GitHub repo at vercel.com, add the environment variables `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` (the publishable `sb_publishable_…` key also works), and deploy. `vercel.json` sets the build, the SPA fallback for deep links and the cache headers. After the first deploy, put the Vercel URL into Supabase → Authentication → URL Configuration → **Site URL**.
+
 ## Commands
 
 | Command | What it does |
