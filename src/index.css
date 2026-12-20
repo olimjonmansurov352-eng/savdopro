@@ -1,0 +1,59 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --color-navy-50: #f1f4fa;
+  --color-navy-100: #dfe6f3;
+  --color-navy-200: #b9c6e0;
+  --color-navy-300: #8ea2c8;
+  --color-navy-400: #6079a8;
+  --color-navy-500: #415a8a;
+  --color-navy-600: #2f4470;
+  --color-navy-700: #223359;
+  --color-navy-800: #172645;
+  --color-navy-900: #0f1c36;
+  --color-navy-950: #0b1730;
+  --color-brand-50: #ecfdf5;
+  --color-brand-100: #d1fae5;
+  --color-brand-200: #a7f3d0;
+  --color-brand-300: #6ee7b7;
+  --color-brand-400: #34d399;
+  --color-brand-500: #10b981;
+  --color-brand-600: #059669;
+  --color-brand-700: #047857;
+  --color-brand-800: #065f46;
+}
+
+@layer base {
+  html { -webkit-tap-highlight-color: transparent; }
+  body { @apply bg-slate-50 text-slate-800 antialiased; font-feature-settings: "cv11", "ss01"; }
+  input, select, textarea, button { font: inherit; }
+  :focus-visible { @apply outline-2 outline-offset-2 outline-brand-500; }
+  input[type="number"]::-webkit-inner-spin-button { opacity: .4; }
+}
+
+@layer components {
+  .card { @apply rounded-2xl bg-white shadow-[0_1px_2px_rgba(15,28,54,.04),0_4px_16px_-8px_rgba(15,28,54,.08)] ring-1 ring-slate-200/70; }
+  .input { @apply block h-11 w-full rounded-xl border border-slate-200 bg-white px-3.5 text-[15px] text-slate-800 placeholder:text-slate-400 transition focus:border-brand-500 focus:ring-4 focus:ring-brand-500/15 focus:outline-none disabled:bg-slate-50 disabled:text-slate-500; }
+  .label { @apply mb-1.5 block text-sm font-medium text-slate-600; }
+  .table-head { @apply px-4 py-3 text-left text-xs font-semibold text-slate-500; }
+  .table-cell { @apply px-4 py-3 text-sm; }
+  .num { font-variant-numeric: tabular-nums; }
+}
+
+@keyframes toast-in { from { opacity: 0; transform: translateY(8px) scale(.98); } to { opacity: 1; transform: none; } }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes pop-in { from { opacity: 0; transform: translateY(12px) scale(.98); } to { opacity: 1; transform: none; } }
+.toast-in { animation: toast-in .2s ease-out; }
+.fade-in { animation: fade-in .18s ease-out; }
+.pop-in { animation: pop-in .2s cubic-bezier(.2,.8,.2,1); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 1ms !important; transition-duration: 1ms !important; }
+}
+
+@media print {
+  body * { visibility: hidden !important; }
+  .print-area, .print-area * { visibility: visible !important; }
+  .print-area { position: fixed; inset: 0 auto auto 0; width: 80mm; padding: 4mm; font-size: 12px; }
+}
