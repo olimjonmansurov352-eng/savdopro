@@ -278,7 +278,7 @@ export function PosPage() {
     <div className="-mx-4 -my-6 sm:-mx-6 lg:-mx-8 lg:-my-8">
       <div className="grid lg:h-[calc(100vh-4rem-var(--banner-h))] lg:grid-cols-[minmax(0,1fr)_400px]">
         {/* product catalogue */}
-        <section className="flex min-h-0 flex-col px-4 py-5 sm:px-6 lg:overflow-hidden lg:px-8">
+        <section className="flex min-h-0 min-w-0 flex-col px-4 py-5 sm:px-6 lg:overflow-hidden lg:px-8">
           <div className="mb-4 flex items-center justify-between gap-3">
             <div>
               <h1 className="text-2xl font-bold tracking-tight text-slate-900">Kassa</h1>
